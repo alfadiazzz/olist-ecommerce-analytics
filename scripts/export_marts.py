@@ -13,7 +13,7 @@ def run_sql(con: duckdb.DuckDBPyConnection, path: Path) -> pd.DataFrame:
 
 
 def run_mart(con: duckdb.DuckDBPyConnection, name: str) -> pd.DataFrame:
-    matches = sorted(SQL_DIR.glob(f"[0-9][0-9]_{name}.sql"))
+    matches = [p for p in sorted(SQL_DIR.glob(f"[0-9][0-9]_{name}.sql")) if not p.name.startswith("00_")]
     if len(matches) != 1:
         raise FileNotFoundError(f"Expected one sql/NN_{name}.sql, found {len(matches)}")
     return run_sql(con, matches[0])

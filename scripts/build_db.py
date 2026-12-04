@@ -4,7 +4,7 @@ from pathlib import Path
 import duckdb
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE_SQL = ROOT / "sql" / "00_base.sql"
+SQL_DIR = ROOT / "sql"
 
 
 def table_name(csv: Path) -> str:
@@ -25,7 +25,8 @@ def build_db(raw_dir: Path, db_path: Path) -> None:
             first = con.execute(f"SELECT column_name FROM (DESCRIBE {name}) LIMIT 1").fetchone()[0]
             if first.startswith("﻿"):
                 con.execute(f'ALTER TABLE {name} RENAME COLUMN "{first}" TO "{first.lstrip(chr(0xFEFF))}"')
-        con.execute(BASE_SQL.read_text())
+        for view_sql in sorted(SQL_DIR.glob("00_*.sql")):  # 00_base.sql first, then views built on it
+            con.execute(view_sql.read_text())
 
 
 if __name__ == "__main__":
