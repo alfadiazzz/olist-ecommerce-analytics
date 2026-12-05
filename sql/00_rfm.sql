@@ -1,6 +1,6 @@
 -- View customer_rfm: RFM scores and segment per customer (used by 09_rfm.sql and 10_rfm_segments.sql).
 -- Most Olist customers order only once, so frequency gets fixed scores
--- (1, 2, 3+ orders) instead of quintiles; R and M use quintiles.
+-- (1, 2, 3+ orders) instead of quintiles; R and M use quintiles (1-5).
 CREATE OR REPLACE VIEW customer_rfm AS
 WITH snapshot AS (
     SELECT CAST(MAX(purchase_ts) AS DATE) + 1 AS snapshot_date FROM items_base
@@ -17,9 +17,10 @@ customers AS (
 scored AS (
     SELECT
         *,
-        6 - NTILE(5) OVER (ORDER BY recency_days) AS r_score,
+        -- PERCENT_RANK gives tied values the same rank, so equal customers get equal scores (NTILE would split them).
+        6 - GREATEST(1, CEIL(5 * PERCENT_RANK() OVER (ORDER BY recency_days))) AS r_score,
         CASE WHEN frequency >= 3 THEN 3 ELSE frequency END AS f_score,
-        NTILE(5) OVER (ORDER BY monetary) AS m_score
+        GREATEST(1, CEIL(5 * PERCENT_RANK() OVER (ORDER BY monetary))) AS m_score
     FROM customers
 )
 SELECT

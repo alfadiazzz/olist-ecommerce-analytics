@@ -34,3 +34,9 @@ def test_app_missing_data(tmp_path, monkeypatch):
     monkeypatch.setenv("OLIST_DATA_DIR", str(tmp_path / "none"))
     at = AppTest.from_file(APP, default_timeout=30).run()
     assert not at.exception and "Data not found" in at.error[0].value
+
+
+def test_sales_tab_shows_monthly_orders(app):
+    titles = [str(c.proto) for c in app.tabs[0].get("plotly_chart")]
+    assert any("Monthly revenue" in t for t in titles)  # sanity: titles are readable
+    assert any("Monthly orders" in t for t in titles)

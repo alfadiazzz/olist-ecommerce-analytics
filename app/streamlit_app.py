@@ -72,6 +72,7 @@ with sales:
         monthly = monthly[monthly.month.dt.year == int(year)]
     st.plotly_chart(px.line(monthly, x="month", y="revenue", markers=True, title="Monthly revenue (R$)"),
                     width="stretch")
+    st.plotly_chart(px.bar(monthly, x="month", y="orders", title="Monthly orders"), width="stretch")
     left, right = st.columns(2)
     cat = d["sales_by_category"].query("year == @year").nlargest(10, "revenue").sort_values("revenue")
     left.plotly_chart(px.bar(cat, x="revenue", y="category", orientation="h", title="Top 10 categories by revenue"),
