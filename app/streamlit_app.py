@@ -14,12 +14,24 @@ MARTS = [
 ]
 YEARS = {"All": "All", "2017": "2017", "2018 (Jan–Aug)": "2018"}
 
-# (insight, recommendation) per tab — written from the "All" numbers after the real data run.
+# (insight, recommendation) per tab, written from the full-period ("All") numbers.
 INSIGHTS: dict[str, tuple[str, str]] = {
-    "sales": ("TBD after data run", "TBD after data run"),
-    "retention": ("TBD after data run", "TBD after data run"),
-    "delivery": ("TBD after data run", "TBD after data run"),
-    "rfm": ("TBD after data run", "TBD after data run"),
+    'sales': (
+        'R$ 13.2M revenue from 96.2K delivered orders (AOV ≈ R$ 137). Monthly revenue grew ~8× from Jan 2017 to a Black Friday peak of R$ 988K in Nov 2017, then plateaued at R$ 0.83–0.98M a month through 2018. The top 5 categories bring 40% of revenue, and São Paulo alone 38%.',
+        'Growth has stalled, so the next gains must come from existing demand: invest in the top-5 categories and SP logistics, and repeat the Black Friday playbook (campaign calendar, stock planning) for other seasonal peaks.',
+    ),
+    'retention': (
+        "Only 3.0% of 93.1K customers ordered again within the period, and about 30% of those 'repeats' were a second order on the same day (2.2% if same-day orders count as one visit). Month-1 cohort retention averages 0.5%. The median gap to a second order is 29 days.",
+        'Retention is the biggest lever: trigger a post-purchase journey (review request, then a category-relevant voucher) within the first 30 days, and track month-1 repeat rate as a core KPI.',
+    ),
+    'delivery': (
+        '6.8% of delivered orders arrived after the estimated date. Average rating falls from 4.29 on time to 3.29 when 1–3 days late and to about 1.7 when 8+ days late. Late orders make up 33% of 1–2 star reviewed orders but only 2% of 4–5 star ones.',
+        'Treat delivery promise as a product feature: flag orders at risk of missing the estimate, notify customers proactively with a small voucher, and review sellers and routes with the highest late rates.',
+    ),
+    'rfm': (
+        "'At Risk' customers (high spend, long inactive) are 15% of customers but 29% of revenue, about the same as 'New High-Value' recent big spenders (15%, 29%). Champions and Loyal customers — those with 2+ orders — are only 3% of customers and 5% of revenue.",
+        'Run a win-back campaign for At Risk customers and a second-purchase incentive for New High-Value customers; converting even 5% of each to a second order would grow the repeat-customer base (2.8K) by about half.',
+    ),
 }
 
 st.set_page_config(page_title="Olist E-Commerce Analytics", page_icon="📦", layout="wide")

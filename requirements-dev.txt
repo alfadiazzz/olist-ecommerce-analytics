@@ -1,0 +1,6 @@
+# Pipeline, notebook and tests.
+-r requirements.txt
+pytest>=8
+jupyter
+nbconvert
+matplotlib>=3.9
