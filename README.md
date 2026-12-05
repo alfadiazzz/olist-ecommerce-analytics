@@ -2,7 +2,7 @@
 
 **What drives revenue, why customers don't come back, and how late deliveries hurt ratings: a SQL + Python analysis of 96K real marketplace orders.**
 
-**Live dashboard:** LIVE_DASHBOARD_URL · **Notebook:** [notebooks/analysis.ipynb](notebooks/analysis.ipynb) · **SQL:** [sql/](sql/)
+**Live dashboard:** [olist-ecommerce-analytics.streamlit.app](https://olist-ecommerce-analytics-dw9lqbcdzqsap7tthyiftx.streamlit.app/) · **Notebook:** [notebooks/analysis.ipynb](notebooks/analysis.ipynb) · **SQL:** [sql/](sql/)
 
 ![Dashboard](docs/dashboard.png)
 
