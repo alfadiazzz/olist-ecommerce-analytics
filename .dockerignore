@@ -1,0 +1,7 @@
+# Allowlist: everything stays out (.env, .git, logs, database dumps, raw data) unless named here.
+*
+!requirements.txt
+!app/streamlit_app.py
+!app/data/*.parquet
+# Per-customer rows; the dashboard does not read them.
+app/data/rfm.parquet
