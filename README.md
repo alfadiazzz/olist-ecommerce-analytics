@@ -49,6 +49,23 @@ Shared rules live in one place, [00_base.sql](sql/00_base.sql). Every analysis r
 - **RFM:** Recency and Monetary are scored 1–5 by percentile, and customers with equal values get equal scores. Most customers order only once, so Frequency uses fixed scores instead of quintiles: 1, 2, or 3+ orders.
 - **Categories:** translated to English. Products with no category, and 2 categories missing from Olist's translation table, appear as `unknown` (1.4% of items).
 
+## Run with Docker (Jalankan dengan Docker)
+
+The image contains only the dashboard and its exported data. It needs no database, dataset download or `.env` file, and runs on `linux/amd64` and `linux/arm64`.
+
+```bash
+docker pull ghcr.io/alfadiazzz/olist-ecommerce-analytics:latest
+docker run --rm -p 8501:8501 ghcr.io/alfadiazzz/olist-ecommerce-analytics:latest
+```
+
+Then open <http://localhost:8501>. The container listens on port **8501**. If that port is taken on your machine, change the first number, for example `-p 8080:8501`.
+
+| Environment variable | Required | Default | Purpose |
+|---|---|---|---|
+| `OLIST_DATA_DIR` | No | `/srv/app/data` | Folder with the exported Parquet files, if you mount your own |
+
+The data in the image is derived from the [Olist dataset on Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and stays under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): credit Olist, non-commercial use only, share adaptations under the same license.
+
 ## Run it locally
 
 ```bash

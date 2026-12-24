@@ -1,0 +1,44 @@
+name: Publish image
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/alfadiazzz/olist-ecommerce-analytics
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-qemu-action@v4
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      # v1.2.3 -> 1.2.3 and latest; a manual run on a branch -> the branch name.
+      - uses: docker/metadata-action@v6
+        id: meta
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=ref,event=branch
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          # GHCR reads a multi-arch image's description from the index, not from the Dockerfile labels.
+          annotations: |
+            index:org.opencontainers.image.source=https://github.com/alfadiazzz/olist-ecommerce-analytics
+            index:org.opencontainers.image.description=Streamlit dashboard for the Olist e-commerce analysis. Data: Olist on Kaggle, CC BY-NC-SA 4.0.
